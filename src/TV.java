@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: televisão. */
-public class TV {
+public class TV implements Serializable {
     private final String local;
     private boolean ligada;
     private int canal;

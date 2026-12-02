@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: banheira de hidromassagem. */
-public class Hottub {
+public class Hottub implements Serializable {
     private boolean circulando;
     private boolean jatos;
     private int temperatura = 25;

@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: porta da garagem. */
-public class GarageDoor {
+public class GarageDoor implements Serializable {
     private String situacao = "fechada";
 
     public void up()   { situacao = "aberta";  System.out.println("Porta da garagem aberta"); }

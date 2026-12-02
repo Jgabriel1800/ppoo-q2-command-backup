@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: aparelho de som. */
-public class Sound {
+public class Sound implements Serializable {
     private final String local;
     private boolean ligado;
     private String fonte = "-";

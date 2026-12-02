@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: alarme/controle de segurança. */
-public class SecurityControl {
+public class SecurityControl implements Serializable {
     private boolean armado;
 
     public void arm()    { armado = true;  System.out.println("Alarme armado"); }

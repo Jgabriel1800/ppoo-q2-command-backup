@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: lâmpada. */
-public class Light {
+public class Light implements Serializable {
     private final String local;
     private boolean ligada;
 
