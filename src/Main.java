@@ -1,4 +1,6 @@
 public class Main {
+    private static final String ARQUIVO = "historico.dat";
+
     public static void main(String[] args) {
         Light luzSala = new Light("Sala");
         Light luzCozinha = new Light("Cozinha");
@@ -9,7 +11,8 @@ public class Main {
         Hottub banheira = new Hottub();
         SecurityControl alarme = new SecurityControl();
 
-        ControleRemoto controle = new ControleRemoto();
+        new java.io.File(ARQUIVO).delete(); // começa a simulação do zero
+        ControleRemoto controle = new ControleRemoto(ARQUIVO);
 
         System.out.println("=== Configurando a casa ===");
         controle.executar(new LightOnCommand(luzSala));
@@ -39,5 +42,18 @@ public class Main {
         System.out.println(garagem.estado());
         System.out.println(banheira.estado());
         System.out.println(alarme.estado());
+
+        // ---------- PANE ELÉTRICA ----------
+        // Tudo que estava na memória se perde: dispositivos e controle.
+        System.out.println("\n*** PANE ELÉTRICA! Memória perdida ***");
+        luzSala = null; luzCozinha = null; tv = null; som = null;
+        ventilador = null; garagem = null; banheira = null; alarme = null;
+        controle = null;
+
+        // ---------- RESTAURAÇÃO ----------
+        System.out.println("\n=== Restaurando a partir do disco ===");
+        ControleRemoto novoControle = new ControleRemoto(ARQUIVO);
+        novoControle.recuperar();
+        System.out.println("Comandos no histórico: " + novoControle.tamanhoHistorico());
     }
 }

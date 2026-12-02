@@ -1,16 +1,50 @@
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Invoker do padrão Command: executa comandos e guarda o histórico.
+ * Invoker do padrão Command com suporte a backup e restauração:
+ *  - store(): grava em disco o histórico de comandos executados;
+ *  - load():  lê o histórico do disco (recria os objetos de comando);
+ *  - recuperar(): após uma falha, reexecuta os comandos na ordem.
  */
 public class ControleRemoto {
 
-    private final List<Command> historico = new ArrayList<>();
+    private final String arquivo;
+    private List<Command> historico = new ArrayList<>();
+
+    public ControleRemoto(String arquivo) { this.arquivo = arquivo; }
 
     public void executar(Command comando) {
         comando.execute();
         historico.add(comando);
+        store(); // grava a cada comando: se a luz cair agora, nada se perde
+    }
+
+    /** Grava o histórico completo no arquivo. */
+    public void store() {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(arquivo))) {
+            out.writeObject(historico);
+        } catch (IOException e) {
+            throw new RuntimeException("Falha ao gravar histórico", e);
+        }
+    }
+
+    /** Lê o histórico gravado no arquivo. */
+    @SuppressWarnings("unchecked")
+    public List<Command> load() {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(arquivo))) {
+            return (List<Command>) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException("Falha ao ler histórico", e);
+        }
+    }
+
+    /** Recarrega os comandos e executa cada um na ordem em que foi gravado. */
+    public void recuperar() {
+        for (Command comando : load()) {
+            executar(comando);
+        }
     }
 
     public int tamanhoHistorico() { return historico.size(); }
