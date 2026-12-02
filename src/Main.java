@@ -55,5 +55,13 @@ public class Main {
         ControleRemoto novoControle = new ControleRemoto(ARQUIVO);
         novoControle.recuperar();
         System.out.println("Comandos no histórico: " + novoControle.tamanhoHistorico());
+
+        // Depois de restaurada, a casa continua funcionando normalmente
+        // e uma segunda pane também deve ser recuperada sem duplicar nada.
+        System.out.println("\n*** SEGUNDA PANE ELÉTRICA! ***");
+        novoControle = null;
+        ControleRemoto controle3 = new ControleRemoto(ARQUIVO);
+        controle3.recuperar();
+        System.out.println("Comandos no histórico: " + controle3.tamanhoHistorico());
     }
 }

@@ -42,8 +42,16 @@ public class ControleRemoto {
 
     /** Recarrega os comandos e executa cada um na ordem em que foi gravado. */
     public void recuperar() {
-        for (Command comando : load()) {
-            executar(comando);
+        // AJUSTE: a versão da IA chamava executar(comando), que faz store()
+        // a cada comando reexecutado. Como o novo controle começa com o
+        // histórico vazio, o arquivo era SOBRESCRITO com uma lista parcial
+        // (1 comando, depois 2, 3...). Se a luz caísse de novo no meio da
+        // restauração, os comandos restantes seriam perdidos para sempre.
+        // Agora a lista carregada vira o histórico atual e os comandos são
+        // apenas reexecutados: o arquivo não é tocado durante a recuperação.
+        historico = load();
+        for (Command comando : historico) {
+            comando.execute();
         }
     }
 
