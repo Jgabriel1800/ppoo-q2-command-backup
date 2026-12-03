@@ -33,4 +33,4 @@ java -cp out Main
 3. Após a pane, um novo `ControleRemoto` chama `recuperar()`: `load()` recria os comandos (com seus
    dispositivos) e cada `execute()` é chamado na ordem original.
 
-A evolução completa está no histórico de commits. O uso de IA está documentado em [IA.md](IA.md).
+A evolução completa está no histórico de commits. Os prompts usados com a IA estão em [prompts.md](prompts.md).
